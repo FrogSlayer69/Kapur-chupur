@@ -69,3 +69,19 @@
 @media(max-width:820px){.main-nav a{padding:12px 0;border-bottom:1px solid #e8e6dd}.mini-erp-promo{padding:54px 7%;min-height:330px}.erp-orbit{right:6%;top:auto;bottom:22px;width:90px;height:90px;transform:none;font-size:26px;opacity:.75}.erp-orbit small{font-size:6px}.erp-orbit::before{inset:-8px}.erp-orbit::after{inset:-15px}}
 @media(max-width:560px){.mini-erp-promo{padding:48px 6% 130px;min-height:360px}.mini-erp-promo p{font-size:11px}.mini-erp-promo h2{font-size:39px}.product-card{animation-range:entry 0% entry 10%}}
 
+/* A larger, brighter header that returns when the visitor scrolls upward. */
+.site-header{height:90px;padding-top:4px;padding-bottom:4px;background:rgba(255,248,235,.98);border-bottom:2px solid #c84123;box-shadow:0 9px 26px rgba(74,35,22,.12);transition:transform .38s cubic-bezier(.2,.75,.25,1),background .3s,box-shadow .3s}
+.site-header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#167a4c 0 24%,#f0b633 24% 52%,#c84123 52% 78%,#167a4c 78%);pointer-events:none}
+.site-header.scroll-hidden{transform:translateY(calc(-100% - 3px));box-shadow:none;pointer-events:none}
+.site-header .wordmark{font-size:19px;letter-spacing:.23em;color:#702d1d}
+.site-header .wordmark:hover{letter-spacing:.28em;color:#c84123}
+.site-header .main-nav{gap:clamp(18px,2.2vw,34px)}
+.site-header .main-nav a{font-size:11px;font-weight:600;letter-spacing:.12em;color:#563a2e}
+.site-header .main-nav a::after{height:2px;background:#c84123;bottom:1px}
+.site-header .header-actions{gap:22px}
+.site-header .icon-button{color:#55392d}
+.site-header .bag-trigger{font-size:12px;font-weight:600}
+@media(max-width:820px){.site-header{height:78px}.site-header .main-nav{top:78px;background:#fff8eb}.site-header .main-nav a{font-size:12px}.site-header .wordmark{font-size:16px}.site-header .header-actions{gap:15px}}
+@media(max-width:560px){.site-header{height:72px;padding-left:5%;padding-right:5%}.site-header .main-nav{top:72px}.site-header .wordmark{font-size:14px;letter-spacing:.18em}.site-header .header-actions{gap:12px}}
+@media(prefers-reduced-motion:reduce){.site-header{transition:none}}
+
