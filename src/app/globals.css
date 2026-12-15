@@ -85,3 +85,6 @@
 @media(max-width:560px){.site-header{height:72px;padding-left:5%;padding-right:5%}.site-header .main-nav{top:72px}.site-header .wordmark{font-size:14px;letter-spacing:.18em}.site-header .header-actions{gap:12px}}
 @media(prefers-reduced-motion:reduce){.site-header{transition:none}}
 
+/* Keep the sticky masthead crisp without a rule beneath it. */
+.site-header{border-bottom:0}
+
