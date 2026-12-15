@@ -35,6 +35,7 @@ export function Storefront({ view = "home" }: { view?: "home" | "shop" }) {
   const [sort, setSort] = useState("Featured");
   const [selectedSize, setSelectedSize] = useState("M");
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [orders, setOrders] = useState(orderSeed);
   const heroRef = useRef<HTMLDivElement>(null);
   const totalCount = cart.reduce((sum, line) => sum + line.qty, 0);
@@ -61,6 +62,19 @@ export function Storefront({ view = "home" }: { view?: "home" | "shop" }) {
   useEffect(() => {
     window.localStorage.setItem("kapur-chupur-cart", JSON.stringify(cart));
   }, [cart]);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      if (mobileMenu || currentY < 96) setHeaderHidden(false);
+      else if (currentY > previousY + 4) setHeaderHidden(true);
+      else if (currentY < previousY - 4) setHeaderHidden(false);
+      previousY = currentY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [mobileMenu]);
 
   useEffect(() => {
     const client = supabase;
@@ -181,7 +195,7 @@ export function Storefront({ view = "home" }: { view?: "home" | "shop" }) {
   return (
     <main>
       <div className="announcement"><span className="announce-star">✳</span> Complimentary delivery on orders over ৳8,000 <span>·</span> A little gift in every parcel <span className="announce-arrow">↗</span></div>
-      <header className="site-header">
+      <header className={`site-header ${headerHidden && !mobileMenu ? "scroll-hidden" : ""}`} onFocusCapture={() => setHeaderHidden(false)}>
         <Link className="wordmark" href="/" aria-label="Kapur Chupur home">KAPUR CHUPUR<span className="wordmark-dot">®</span></Link>
         <nav className={`main-nav ${mobileMenu ? "mobile-open" : ""}`} aria-label="Main navigation">
           <Link href="/shop" onClick={() => setMobileMenu(false)}>New arrivals</Link>
