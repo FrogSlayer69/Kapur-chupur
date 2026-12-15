@@ -264,7 +264,7 @@ export function Storefront({ view = "home" }: { view?: "home" | "shop" }) {
           </div>
           <div className="product-grid">
             {visibleProducts.map((product, index) => <article className="product-card" key={product.id}>
-              <div className="product-photo" style={{ backgroundColor: product.tone }} onClick={() => { setSelectedProduct(product); setPanel("product"); }} role="button" tabIndex={0} aria-label={`View ${product.name}`} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedProduct(product); setPanel("product"); } }}>
+              <div className="product-photo" style={{ backgroundColor: product.tone }} onClick={() => { setSelectedProduct(product); setPanel("product"); }} role="button" tabIndex={0} aria-label={`View ${product.name}`} onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); setSelectedProduct(product); setPanel("product"); } }}>
                 <img src={imageUrl(product.image)} alt={product.name} loading={index < 4 ? "eager" : "lazy"}/>
                 {product.tag && <span className="product-tag">{product.tag}</span>}
                 <button className={`favorite-button ${saved.includes(product.id) ? "favorited" : ""}`} onClick={(e) => { e.stopPropagation(); toggleSaved(product.id); }} aria-label={saved.includes(product.id) ? "Remove from saved pieces" : "Save piece"}><Heart size={16} fill={saved.includes(product.id) ? "currentColor" : "none"}/></button>
